@@ -1,0 +1,71 @@
+# Palomar formalization metadata (DRAFT — nothing submitted)
+
+problem_id: erdos-820
+variant: golden-ratio lower bound c_H ≥ log φ (lower half of log_log_exponent)
+status: in-progress — transfer + absorption proved, assembly written
+  (elaboration pending a quiet cell), analytic input open
+
+toolchain: leanprover/lean4:v4.35.0-rc2
+mathlib_rev: 065356127b1dc0016f66b7283ce0ce2c4055aa55
+sorry_count: 2  # Challenge.lean only (fan_pollack_grh, erdos_820_golden_ratio_lower)
+  # NOTE: recount before any submission. Solution.lean's assembly
+  # (golden_ratio_lower_of_fan_pollack) is WRITTEN with no sorry, but its
+  # elaboration is NOT yet verified: the olean-chain check
+  # (Transfer → Absorption → Challenge → Solution) was started Dec 8 and
+  # starved — Transfer.olean built (exit 0), Absorption compile stalled at
+  # cell load ~8 (other burners' Lean jobs). Re-run on a quiet cell.
+  # Erdos820/Transfer.lean is sorry-free (5 theorems, axiom-clean
+  # [propext, Classical.choice, Quot.sound], checked on this cell via
+  # `lake env lean`, exit 0, re-verified Dec 8).
+  # Erdos820/Absorption.lean is sorry-free (4 theorems, axiom-clean,
+  # checked Dec 8 via `lake env lean`, exit 0, 8.6s).
+  # Erdos820/ZeroModulus.lean (C1: |x^ρ| = √x) is WRITTEN, Lean check
+  # pending (started Dec 8, killed at cell load ~8; re-run on a quiet cell).
+
+theorems:
+  - Erdos820.dvd_pow_sub_one_of_prime  # PROVED
+  - Erdos820.prime_dvd_mul_of_coprime  # PROVED
+  - Erdos820.transfer                  # PROVED
+  - Erdos820.transfer_sq               # PROVED
+  - Erdos820.transfer_log              # PROVED
+  - Erdos820.tendsto_log_div_log_log_atTop  # PROVED (absorption)
+  - Erdos820.tendsto_rpow_div_log_log_atTop  # PROVED (absorption)
+  - Erdos820.eventually_absorption     # PROVED (absorption)
+  - Erdos820.eventually_absorption_nat  # PROVED (absorption)
+  - Erdos820.abs_cpow_of_LFunction_zero  # WRITTEN, check pending (C1)
+  - Erdos820.golden_ratio_lower_of_fan_pollack  # WRITTEN, elaboration pending
+  - Erdos820.erdos_820_golden_ratio_lower  # OPEN (needs fan_pollack_grh)
+
+sources:
+  - title: "The maximal order of the shifted-prime divisor function"
+    authors: [Fan, Pollack]
+    arxiv: 2510.14167v1
+    journal: Integers 26A (2026), #A9 (refereed; Thm 1 = Thm 1.1 of arXiv v1)
+    relationship: provides — GRH-conditional ω* bound (Thm 1.1); hypothesis is
+      GRH for Dirichlet L-functions only, entering only through primes in
+      progressions modulo d ≤ x^(1/2)/(log x)^3
+  - title: "Erdős Problem #820 (erdosproblems.com/820)"
+    relationship: problem statement; van Doorn's 17 July 2026 comment sketches
+      the Fermat/product transfer (applied only to the unconditional constant)
+  - title: "Lean proof of the Riemann hypothesis for Dirichlet L-functions"
+    authors: [Alpöge]
+    relationship: discharges — the Fan–Pollack hypothesis is a theorem in Lean
+      (Nov 20, 2026 archive; certified Nov 21 by Lean FRO + Mathlib Initiative)
+  - title: "Manan Gupta, erdos-notes, results/0820 (23 Nov 2026)"
+    relationship: first stated — the combination (Fan–Pollack GRH bound +
+      transfer to H(n)), as far as the erdosproblems.ai card's 25 Nov 2026
+      search found; AI-assisted, unrefereed
+
+honesty:
+  - "Unconditional" here means: conditional only on the machine-verified
+    Dirichlet-GRH import. No human has read Alpöge's argument end-to-end;
+    Clay still lists RH unsolved. Do not present c_H ≥ log φ as proved
+    without this caveat.
+  - The transfer (log H(n) > ω*(n)) is PROVED in Lean (Transfer.lean).
+    The Fan–Pollack formalization is NOT done — it is a multi-thousand-line
+    analytic build (primes in progressions, the ω* maximal order).
+  - The upper half (c_H ≤ log 2) is NOT covered: Price's 2026 proof claim
+    (erdosproblems.com/820, unrefereed, AI-assisted) is pending, not used.
+  - Novelty is "appears new": the Nov 25, 2026 search did not cover
+    MathSciNet, zbMATH, books, or the survey literature. A human literature
+    check is needed before claiming priority in print.
