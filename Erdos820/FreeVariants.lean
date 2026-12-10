@@ -194,7 +194,8 @@ theorem tendsto_log_div_log_log_sq_atTop :
     have hsplit : Real.log x = (Real.log x) ^ (1 / 2 : ℝ) * (Real.log x) ^ (1 / 2 : ℝ) := by
       rw [← Real.rpow_add hlogx0]
       norm_num
-    rw [hden, hsplit, div_eq_iff (mul_pos (by norm_num : (0 : ℝ) < 1 / 4) hrpow2).ne']
+    rw [hden, div_eq_iff (mul_pos (by norm_num : (0 : ℝ) < 1 / 4) hrpow2).ne']
+    conv_lhs => rw [hsplit]
     ring
   rw [← heq]
   exact hdiv
