@@ -35,6 +35,15 @@ theorems:
   - Erdos820.abs_cpow_of_LFunction_zero  # WRITTEN, check pending (C1)
   - Erdos820.golden_ratio_lower_of_fan_pollack  # WRITTEN, elaboration pending
   - Erdos820.erdos_820_golden_ratio_lower  # OPEN (needs fan_pollack_grh)
+  - Erdos820.K_spec  # PROVED (research/820-free-variants; CI green)
+  - Erdos820.three_le_K  # PROVED (research/820-free-variants; CI green)
+  - Erdos820.H_le_K  # PROVED (research/820-free-variants; CI green)
+  - Erdos820.upper_half_of_two_pow_upper  # PROVED conditional reduction
+    # (Mira Leung's two_pow_upper as hypothesis; CI green, axioms standard)
+  - Erdos820.tendsto_log_div_log_log_sq_atTop  # PROVED (CI green)
+  - Erdos820.eventually_rpow_comparison  # PROVED (CI green)
+  - Erdos820.erdos_lower_of_prachar  # PROVED conditional reduction
+    # (Prachar's ω* bound as hypothesis; CI green, axioms standard)
 
 sources:
   - title: "The maximal order of the shifted-prime divisor function"

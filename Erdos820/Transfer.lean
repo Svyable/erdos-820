@@ -1,9 +1,11 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # The transfer: `log H(n) > ω*(n)` is elementary
@@ -34,6 +36,8 @@ here is weaker by a constant factor only, which the `o(1)` absorbs —
 so the transfer needs no PNT at all.
 -/
 
+
+@[expose] public section
 
 namespace Erdos820
 

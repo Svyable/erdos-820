@@ -1,6 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Absorption: the constant factor is absorbed by the `o(1)` slack
@@ -16,6 +18,8 @@ by the `o(1)` slack. Pure real analysis — no GRH, no number theory.
 -/
 
 open Filter Real Asymptotics
+
+@[expose] public section
 
 namespace Erdos820
 
