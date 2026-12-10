@@ -98,11 +98,26 @@ named analytic input.
 
 ## Verification status
 
-- `FreeVariants.lean` elaboration + axiom audit: see PR description / CI.
-  (Olean-chain check: Transfer → Challenge → FreeVariants via
-  `erdos-514`'s prebuilt Mathlib oleans, rev `0653561` = `v4.35.0-rc2`.)
+- **CI GREEN** — PR #1, run **48448754791** (Dec 10, 01:31 UTC): `lake build
+  Solution Erdos820` + sorry audit pass (2m11s). This also fixed two
+  pre-existing blockers: (a) `Solution.lean` could not even build on `main`
+  (last 3 main runs red) because module files imported non-module
+  `Transfer`/`Absorption` — fixed with `module` headers + `@[expose]
+  public section` + `public import`s; (b) the `Solution.lean` assembly
+  itself had a wrong `obtain` nesting (and-eventually nests left) — fixed,
+  so `golden_ratio_lower_of_fan_pollack` now elaborates for the first time.
+- **Axiom audit (firsthand, from the CI log):** all nine new theorems
+  (`H_spec`, `K_spec`, `three_le_K`, `H_le_K`,
+  `upper_half_of_two_pow_upper`, `tendsto_log_div_log_log_sq_atTop`,
+  `tendsto_log_div_log_log_sq_nat`, `eventually_rpow_comparison`,
+  `erdos_lower_of_prachar`) depend on axioms
+  `[propext, Classical.choice, Quot.sound]` only — no `sorryAx`.
+  `#print axioms` lines are in `FreeVariants.lean` so CI prints this every run.
+- The only `declaration uses 'sorry'` warnings are the two pre-existing ones
+  in `Challenge.lean` (`fan_pollack_grh`, `erdos_820_golden_ratio_lower`);
+  the new file has 0 sorry and does not depend on them.
 - `Solution.lean`'s `golden_ratio_lower_of_fan_pollack` assembly is
-  untouched by this branch; its elaboration is still pending per
-  `formalization.yaml`.
+  untouched in content by this branch except for the `hfreq` nesting fix;
+  its elaboration is now verified by CI (it builds).
 - Nothing in this branch is submitted to Palomar; both new theorems are
   conditional reductions (hypotheses as arguments), per the publication gate.
