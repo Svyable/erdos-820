@@ -76,12 +76,12 @@ theorem golden_ratio_lower_of_fan_pollack
   -- Step 3: intersect the Fan–Pollack sequence with the absorption
   -- range and with `n ≥ 1`.
   have hfreq : ∃ᶠ n : ℕ in atTop,
-      ((n : ℝ) ^ ((Real.log ((1 + Real.sqrt 5) / 2) - ε / 2)
+      (((n : ℝ) ^ ((Real.log ((1 + Real.sqrt 5) / 2) - ε / 2)
           / Real.log (Real.log (n : ℝ))) < (omegaStar n : ℝ))
         ∧ ((n : ℝ) ^ ((Real.log ((1 + Real.sqrt 5) / 2) - ε)
           / Real.log (Real.log (n : ℝ)))
           < (Real.log 2 / 2) * (n : ℝ) ^ ((Real.log ((1 + Real.sqrt 5) / 2) - ε / 2)
-            / Real.log (Real.log (n : ℝ))))
+            / Real.log (Real.log (n : ℝ)))))
         ∧ 1 ≤ n :=
     (hFP'.and_eventually habs).and_eventually (eventually_ge_atTop 1)
   refine hfreq.mono fun n hn => ?_

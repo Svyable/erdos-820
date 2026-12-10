@@ -95,12 +95,11 @@ noncomputable def K (n : ℕ) : ℕ :=
 (same argument as `H_spec`, with the two sides swapped). -/
 theorem K_spec {n : ℕ} (hn : 2 ≤ n) :
     2 ≤ K n ∧ Nat.Coprime ((K n) ^ n - 1) (2 ^ n - 1) := by
+  have h4 : 4 ≤ 2 ^ n :=
+    calc 4 = 2 ^ 2 := by norm_num
+      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
   have hne : {k : ℕ | 2 ≤ k ∧ Nat.Coprime (k ^ n - 1) (2 ^ n - 1)}.Nonempty := by
-    refine ⟨2 ^ n - 1, ?_, ?_⟩
-    · have h4 : 4 ≤ 2 ^ n :=
-        calc 4 = 2 ^ 2 := by norm_num
-          _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
-      omega
+    refine ⟨2 ^ n - 1, by omega, ?_⟩
     · have h1 : 1 ≤ (2 ^ n - 1) ^ n := Nat.one_le_pow _ _ (by omega)
       have hcop : Nat.Coprime (2 ^ n - 1) ((2 ^ n - 1) ^ n - 1) :=
         Nat.Coprime.coprime_dvd_left (dvd_pow_self _ (by omega))
@@ -115,7 +114,8 @@ theorem three_le_K {n : ℕ} (hn : 2 ≤ n) : 3 ≤ K n := by
   have hne : K n ≠ 2 := by
     intro h
     rw [h] at hKcop
-    have h1 : 2 ^ n - 1 = 1 := Nat.coprime_self.mp hKcop
+    have h1 : 2 ^ n - 1 = 1 := by
+      simpa using Nat.coprime_iff_gcd_eq_one.mp hKcop
     have h4 : 4 ≤ 2 ^ n :=
       calc 4 = 2 ^ 2 := by norm_num
         _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
@@ -177,7 +177,8 @@ theorem tendsto_log_div_log_log_sq_atTop :
   have hrpow4 : 0 < (Real.log x) ^ (1 / 4 : ℝ) := Real.rpow_pos_of_pos hlogx0 _
   have hrpow2 : 0 < (Real.log x) ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hlogx0 _
   have hsq : ((Real.log x) ^ (1 / 4 : ℝ)) ^ 2 = (Real.log x) ^ (1 / 2 : ℝ) := by
-    rw [← Real.rpow_natCast _ 2, Real.rpow_mul hlogx0.le]
+    rw [← Real.rpow_natCast _ 2, ← Real.rpow_mul hlogx0.le]
+    congr 1
     norm_num
   -- `log x / (log log x)^2 ≥ log x / ((1/2) (log x)^{1/4})^2 = 4 (log x)^{1/2}`
   have hdiv : Real.log x / Real.log (Real.log x) ^ 2
@@ -193,8 +194,7 @@ theorem tendsto_log_div_log_log_sq_atTop :
     have hsplit : Real.log x = (Real.log x) ^ (1 / 2 : ℝ) * (Real.log x) ^ (1 / 2 : ℝ) := by
       rw [← Real.rpow_add hlogx0]
       norm_num
-    rw [hden, hsplit]
-    field_simp
+    rw [hden, hsplit, div_eq_iff (mul_pos (by norm_num : (0 : ℝ) < 1 / 4) hrpow2)]
     ring
   rw [← heq]
   exact hdiv
@@ -270,9 +270,9 @@ theorem erdos_lower_of_prachar
   refine ⟨c / 2, by linarith, ?_⟩
   have hcomp := eventually_rpow_comparison hc
   have hfreq : ∃ᶠ n : ℕ in atTop,
-      ((n : ℝ) ^ (c / Real.log (Real.log (n : ℝ)) ^ 2) < (omegaStar n : ℝ))
+      (((n : ℝ) ^ (c / Real.log (Real.log (n : ℝ)) ^ 2) < (omegaStar n : ℝ))
         ∧ ((n : ℝ) ^ ((c / 2) / Real.log (Real.log (n : ℝ)) ^ 2)
-          < (Real.log 2 / 2) * (n : ℝ) ^ (c / Real.log (Real.log (n : ℝ)) ^ 2))
+          < (Real.log 2 / 2) * (n : ℝ) ^ (c / Real.log (Real.log (n : ℝ)) ^ 2)))
         ∧ 1 ≤ n :=
     (hP.and_eventually hcomp).and_eventually (eventually_ge_atTop 1)
   refine hfreq.mono fun n hn => ?_
