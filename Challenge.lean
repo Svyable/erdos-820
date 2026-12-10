@@ -62,7 +62,8 @@ noncomputable def omegaStar (n : ℕ) : ℕ := (omegaStarSet n).card
 /-- Every member of `omegaStarSet n` is prime with `p - 1 ∣ n`. -/
 theorem omegaStarSet_spec {n : ℕ} {p : ℕ} (hp : p ∈ omegaStarSet n) :
     p.Prime ∧ p - 1 ∣ n := by
-  simpa [omegaStarSet] using hp
+  simp only [omegaStarSet, Finset.mem_filter, Finset.mem_range] at hp
+  exact hp.2
 
 /-- Fan–Pollack Theorem 1.1, GRH-conditional part, as a hypothesis.
 The `o(1)` is unpacked in the standard `ε` form: for every `ε > 0`,
