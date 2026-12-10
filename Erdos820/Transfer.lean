@@ -1,3 +1,5 @@
+module
+
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Data.Nat.Totient
 import Mathlib.Algebra.BigOperators.Associated
@@ -34,6 +36,8 @@ here is weaker by a constant factor only, which the `o(1)` absorbs —
 so the transfer needs no PNT at all.
 -/
 
+
+@[expose] public section
 
 namespace Erdos820
 
