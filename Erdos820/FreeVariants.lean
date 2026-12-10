@@ -299,3 +299,13 @@ theorem erdos_lower_of_prachar
     _ = (H n : ℝ) := Real.exp_log hHpos
 
 end Erdos820
+
+#print axioms Erdos820.H_spec
+#print axioms Erdos820.K_spec
+#print axioms Erdos820.three_le_K
+#print axioms Erdos820.H_le_K
+#print axioms Erdos820.upper_half_of_two_pow_upper
+#print axioms Erdos820.tendsto_log_div_log_log_sq_atTop
+#print axioms Erdos820.tendsto_log_div_log_log_sq_nat
+#print axioms Erdos820.eventually_rpow_comparison
+#print axioms Erdos820.erdos_lower_of_prachar
