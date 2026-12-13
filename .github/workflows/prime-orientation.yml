@@ -1,0 +1,42 @@
+name: Verify prime orientation bound
+on:
+  push:
+    paths:
+      - Erdos820/PrimeOrientation.lean
+      - .github/workflows/prime-orientation.yml
+      - lean-toolchain
+      - lake-manifest.json
+  pull_request:
+    paths:
+      - Erdos820/PrimeOrientation.lean
+      - .github/workflows/prime-orientation.yml
+      - lean-toolchain
+      - lake-manifest.json
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          build: false
+          lint: false
+          test: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Kernel and standard axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Data.Nat.Sqrt Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Fintype.Prod Mathlib.Data.Nat.ModEq Mathlib.Data.Nat.GCD.BigOperators Mathlib.Data.ZMod.Basic Mathlib.GroupTheory.OrderOfElement
+          lake env lean -DwarningAsError=true Erdos820/PrimeOrientation.lean | tee orientation-axioms.log
+          for decl in modulus_lt_pow_of_orientation product_lt_pow_of_common_orientation mixedOrientation1931 orientation_unique gcd1931_no_common_orientation
+          do
+            grep -Fx "'Erdos820.Orientation.${decl}' depends on axioms: [propext, Classical.choice, Quot.sound]" orientation-axioms.log
+          done
