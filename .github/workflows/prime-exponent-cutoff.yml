@@ -1,0 +1,48 @@
+name: Verify prime-exponent cutoff
+on:
+  pull_request:
+    paths:
+      - Erdos820/PrimeExponentCutoff.lean
+      - .github/workflows/prime-exponent-cutoff.yml
+      - lakefile.toml
+      - lake-manifest.json
+      - lean-toolchain
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cutoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Kernel and transitive axiom audit at exact head
+        run: |
+          set -o pipefail
+          git rev-parse HEAD
+          lake exe cache get
+          lake env lean -DwarningAsError=true Erdos820/PrimeExponentCutoff.lean | tee axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          report = Path("axioms.txt").read_text()
+          targets = {
+              "cutoff_does_not_imply_good", "cutoff_3557",
+              "cutoff_of_covered_gap", "cutoff",
+              "frequently_cutoff_of_covered_gap",
+              "frequently_prime_cutoff", "frequently_erdos820_no_small_witness",
+          }
+          prefix = "'Erdos820.PrimeExponent."
+          read = {}
+          for m in re.finditer(re.escape(prefix) + r"([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", report, flags=re.S):
+              read[m[1]] = {x.strip() for x in (m[2] or "").split(",") if x.strip()}
+          if (set(read) != targets or
+                  any(x - {"propext", "Classical.choice", "Quot.sound"} for x in read.values())):
+              raise SystemExit(f"unexpected axiom report: {read}")
+          PY
